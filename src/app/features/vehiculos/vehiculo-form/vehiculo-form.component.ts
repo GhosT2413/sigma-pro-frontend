@@ -141,7 +141,16 @@ export class VehiculoFormComponent {
             vencimiento_permiso_circulacion: v.vencimientoPermisoCirculacion ?? null,
           });
           this.clienteNombre.set(v.clienteNombre ?? null);
-          // Note: v doesn't include RUT from backend, would need additional fetch if needed
+          if (v.clienteId) {
+            this.clienteService.obtener(v.clienteId).subscribe({
+              next: (c) => {
+                if (c?.rut) {
+                  this.clienteRut.set(c.rut);
+                  this.form.controls.rut.setValue(c.rut);
+                }
+              },
+            });
+          }
           this.kilometrajeActualRegistrado.set(v.kilometrajeActual);
           this.formKilometraje.patchValue({ nuevo_kilometraje: v.kilometrajeActual });
           this.cargando.set(false);

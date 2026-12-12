@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
-import { Rol } from '../../core/models/usuario.model';
+import { ROLE_LABELS, Rol } from '../../core/models/usuario.model';
 
 interface ItemMenu {
   ruta: string;
@@ -58,6 +58,7 @@ const MENU_ADMIN_TEST: ItemMenu[] = [
 })
 export class SidebarComponent {
   readonly auth = inject(AuthService);
+  readonly roleLabels = ROLE_LABELS;
 
   readonly abierto = signal(false);
   readonly esAdmin = computed(() => this.auth.rol() === 'ADMINISTRADOR');

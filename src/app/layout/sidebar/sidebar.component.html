@@ -1,6 +1,15 @@
 <aside class="sidebar" [class.sidebar--open]="abierto()">
   <div class="sidebar__header">
-    <div class="sidebar__logo">SIGMA <span>Pro</span></div>
+    @if (auth.usuario()?.taller; as taller) {
+      <div class="sidebar__logo" style="display:flex;align-items:center;gap:0.5rem;">
+        @if (taller.logoUrl) {
+          <img [src]="taller.logoUrl" [alt]="taller.nombre" style="width:28px;height:28px;border-radius:6px;object-fit:cover;" />
+        }
+        <span>{{ taller.nombre }}</span>
+      </div>
+    } @else {
+      <div class="sidebar__logo">SIGMA <span>Pro</span></div>
+    }
     <button class="sidebar__cerrar" (click)="cerrar()" aria-label="Cerrar menú">✕</button>
   </div>
   <nav class="sidebar__nav">
@@ -36,9 +45,9 @@
           }
         </div>
         <div class="sidebar__usuario-datos">
-          <strong class="sidebar__usuario-nombre">{{ auth.nombreVisible() }}</strong>
+          <strong class="sidebar__usuario-nombre">{{ usuario.nombreCompleto }}</strong>
           @if (usuario.rol !== 'CLIENTE') {
-            <span class="sidebar__usuario-rol">{{ usuario.rol }}</span>
+            <span class="sidebar__usuario-rol">{{ roleLabels[usuario.rol] || usuario.rol }}</span>
           }
         </div>
       </div>

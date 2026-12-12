@@ -31,6 +31,7 @@ export interface UsuarioBackend {
     id: number;
     nombre: string;
     rut_empresa: string;
+    logo_url?: string | null;
   } | null;
   taller_id?: number | null;
 }
@@ -50,6 +51,7 @@ export interface Usuario {
     id: number;
     nombre: string;
     rutEmpresa: string;
+    logoUrl?: string | null;
   } | null;
   rut?: string;
   googleId?: string;
@@ -72,6 +74,7 @@ export function mapUsuarioBackend(u: UsuarioBackend): Usuario {
       id: u.taller.id,
       nombre: u.taller.nombre,
       rutEmpresa: u.taller.rut_empresa,
+      logoUrl: u.taller.logo_url ?? null,
     } : null,
   };
 }
