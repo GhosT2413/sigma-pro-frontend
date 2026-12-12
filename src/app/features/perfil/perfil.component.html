@@ -5,9 +5,7 @@
     <div class="perfil-header">
       <div class="perfil-header__info">
         <h2>Mi Perfil</h2>
-        @if (esCliente()) {
-          <span class="perfil__rol-badge-cliente">Cliente</span>
-        } @else if (esMecanicoIndependiente()) {
+        @if (esMecanicoIndependiente()) {
           <span class="perfil__rol-badge-mecanico">Mecánico Independiente</span>
         }
       </div>
@@ -121,18 +119,19 @@
 
           <div class="perfil__seccion">
             <h3 class="perfil__seccion-titulo">Cuenta</h3>
-            <div class="perfil__campo">
-              <label>Rol</label>
-              <div class="perfil__rol-badge">
-                <span class="sigma-badge" [ngClass]="{
-                  'sigma-badge--verde': usuarioActual()?.rol === 'CLIENTE',
-                  'sigma-badge--amarillo': usuarioActual()?.rol === 'MECANICO_INDEPENDIENTE' || usuarioActual()?.rol === 'MECANICO',
-                  'sigma-badge--rojo': usuarioActual()?.rol === 'TALLER' || usuarioActual()?.rol === 'ADMINISTRADOR' || usuarioActual()?.rol === 'RECEPCIONISTA'
-                }">
-                  {{ usuarioActual()?.rol }}
-                </span>
+            @if (!esCliente()) {
+              <div class="perfil__campo">
+                <label>Rol</label>
+                <div class="perfil__rol-badge">
+                  <span class="sigma-badge" [ngClass]="{
+                    'sigma-badge--amarillo': usuarioActual()?.rol === 'MECANICO_INDEPENDIENTE' || usuarioActual()?.rol === 'MECANICO',
+                    'sigma-badge--rojo': usuarioActual()?.rol === 'TALLER' || usuarioActual()?.rol === 'ADMINISTRADOR' || usuarioActual()?.rol === 'RECEPCIONISTA'
+                  }">
+                    {{ usuarioActual()?.rol }}
+                  </span>
+                </div>
               </div>
-            </div>
+            }
           </div>
         </form>
       </section>

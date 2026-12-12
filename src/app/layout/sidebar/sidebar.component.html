@@ -37,7 +37,9 @@
         </div>
         <div class="sidebar__usuario-datos">
           <strong class="sidebar__usuario-nombre">{{ auth.nombreVisible() }}</strong>
-          <span class="sidebar__usuario-rol">{{ usuario.rol }}</span>
+          @if (usuario.rol !== 'CLIENTE') {
+            <span class="sidebar__usuario-rol">{{ usuario.rol }}</span>
+          }
         </div>
       </div>
     }

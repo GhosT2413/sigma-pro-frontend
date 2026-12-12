@@ -4,7 +4,9 @@
   } @else {
     @if (!esTaller() && auth.usuario(); as usuario) {
       <h2>Hola, {{ usuario.nombreCompleto.split(' ')[0] }} 👋</h2>
-      <p class="dashboard__subtitulo">Vista de {{ roleLabels[usuario.rol] }}</p>
+      @if (usuario.rol !== 'CLIENTE') {
+        <p class="dashboard__subtitulo">Vista de {{ roleLabels[usuario.rol] }}</p>
+      }
     }
 
     @if (cargando()) {
