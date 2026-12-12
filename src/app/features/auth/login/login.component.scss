@@ -249,3 +249,32 @@
   .login::before { display: none; }
   .login__card { box-shadow: none; border: 1px solid #000; }
 }
+
+.login__password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+
+  input {
+    width: 100%;
+    padding-right: 2.5rem;
+  }
+}
+
+.login__toggle-password {
+  position: absolute;
+  right: 0.75rem;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: #94a3b8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover {
+    color: #e2e8f0;
+  }
+}

@@ -24,6 +24,11 @@ export class LoginComponent implements OnInit {
 
   readonly cargando = signal(false);
   readonly error = signal<string | null>(null);
+  readonly mostrarPassword = signal(false);
+
+  toggleMostrarPassword(): void {
+    this.mostrarPassword.update((v) => !v);
+  }
 
   ngOnInit(): void {
     this.iniciarGoogleAuth();
