@@ -1,7 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, signal, computed } from '@angular/core';
+import { Component, effect, inject, signal, computed } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { UsuarioService } from '../../core/services/usuario.service';
+import { TallerService } from '../../core/services/taller.service';
 import { AuthService } from '../../core/auth/auth.service';
 import { ROLE_LABELS, Usuario, Rol, CreateUsuarioPayload } from '../../core/models/usuario.model';
 
@@ -15,13 +16,15 @@ import { ROLE_LABELS, Usuario, Rol, CreateUsuarioPayload } from '../../core/mode
 })
 export class MiEquipoComponent {
   private readonly usuarioService = inject(UsuarioService);
+  private readonly tallerService = inject(TallerService);
   private readonly authService = inject(AuthService);
   private readonly fb = inject(FormBuilder);
 
   readonly equipo = signal<Usuario[]>([]);
   readonly cargando = signal(true);
   readonly roleLabels = ROLE_LABELS;
-  readonly tallerId = computed(() => this.authService.usuario()?.tallerId ?? null);
+  readonly tallerIdResuelto = signal<number | null>(null);
+  readonly tallerId = computed(() => this.authService.usuario()?.tallerId ?? this.tallerIdResuelto());
   readonly esTaller = computed(() => this.authService.rol() === 'TALLER');
   readonly esAdmin = computed(() => this.authService.rol() === 'ADMINISTRADOR');
 
@@ -47,7 +50,26 @@ export class MiEquipoComponent {
   });
 
   constructor() {
-    this.cargarEquipo();
+    effect(() => {
+      const tid = this.tallerId();
+      if (tid) {
+        this.cargarEquipo();
+        return;
+      }
+      const usuario = this.authService.usuario();
+      if (usuario?.id && this.esTaller()) {
+        this.tallerService.buscarPorUsuario(usuario.id).subscribe({
+          next: (taller) => {
+            if (taller?.id) {
+              this.tallerIdResuelto.set(taller.id);
+            } else {
+              this.cargando.set(false);
+            }
+          },
+          error: () => this.cargando.set(false),
+        });
+      }
+    });
   }
 
   cargarEquipo(): void {

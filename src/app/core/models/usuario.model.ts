@@ -194,7 +194,7 @@ export interface RegisterResponse {
 export const ROLE_LABELS: Record<Rol, string> = {
   CLIENTE: 'Cliente',
   MECANICO_INDEPENDIENTE: 'Mecánico Independiente',
-  TALLER: 'Taller',
+  TALLER: 'Jefe de Taller',
   ADMINISTRADOR: 'Administrador',
   MECANICO: 'Mecánico',
   RECEPCIONISTA: 'Recepcionista',

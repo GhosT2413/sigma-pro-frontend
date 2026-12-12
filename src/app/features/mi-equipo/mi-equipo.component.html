@@ -1,12 +1,9 @@
 <div class="mi-equipo__header">
   <h2>Mi Equipo</h2>
+  <button type="button" class="sigma-btn sigma-btn--primario" (click)="abrirModalCrear()">
+    + Agregar mecánico
+  </button>
 </div>
-<p class="mi-equipo__subtitulo">Personal técnico (RF-16).</p>
-<p class="mi-equipo__aviso">
-  ⚠️ Hoy <code>GET /usuarios/equipo</code> devuelve, fijo, a los usuarios con <code>role_id = 2</code>
-  (Mecánico Independiente) — todavía no filtra por "tu" taller específico. El botón de agregar mecánico
-  no está conectado porque tampoco hay una ruta pensada para asociar un usuario a un taller en el backend.
-</p>
 
 @if (cargando()) {
   <p>Cargando equipo…</p>
@@ -41,4 +38,59 @@
       }
     </tbody>
   </table>
+}
+
+@if (mostrarModal()) {
+  <div class="mi-equipo__modal-backdrop" (click)="cerrarModal()">
+    <div class="mi-equipo__modal" (click)="$event.stopPropagation()">
+      <div class="mi-equipo__modal-header">
+        <h3>{{ editando() ? 'Editar miembro' : 'Agregar mecánico al equipo' }}</h3>
+        <button type="button" class="mi-equipo__modal-close" (click)="cerrarModal()" aria-label="Cerrar">×</button>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="guardar()" class="mi-equipo__form">
+        @if (errorModal()) {
+          <p class="mi-equipo__error">{{ errorModal() }}</p>
+        }
+
+        <div class="mi-equipo__campo">
+          <label for="nombre_completo">Nombre completo</label>
+          <input id="nombre_completo" type="text" formControlName="nombre_completo" placeholder="Ej: Juan Pérez" />
+        </div>
+
+        <div class="mi-equipo__campo">
+          <label for="email">Correo electrónico</label>
+          <input id="email" type="email" formControlName="email" placeholder="mecanico@taller.cl" />
+        </div>
+
+        @if (!editando()) {
+          <div class="mi-equipo__campo">
+            <label for="password">Contraseña inicial</label>
+            <input id="password" type="password" formControlName="password" placeholder="Mínimo 6 caracteres" />
+          </div>
+        }
+
+        <div class="mi-equipo__campo">
+          <label for="telefono">Teléfono (opcional)</label>
+          <input id="telefono" type="text" formControlName="telefono" placeholder="+56 9 1234 5678" />
+        </div>
+
+        <div class="mi-equipo__campo">
+          <label for="role_id">Rol</label>
+          <select id="role_id" formControlName="role_id">
+            @for (r of rolesEquipo; track r.id) {
+              <option [ngValue]="r.id">{{ r.label }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mi-equipo__modal-actions">
+          <button type="button" class="sigma-btn" (click)="cerrarModal()">Cancelar</button>
+          <button type="submit" class="sigma-btn sigma-btn--primario" [disabled]="form.invalid || cargandoGuardar()">
+            {{ cargandoGuardar() ? 'Guardando...' : (editando() ? 'Guardar cambios' : 'Crear mecánico') }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
 }
