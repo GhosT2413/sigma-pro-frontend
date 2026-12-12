@@ -116,23 +116,6 @@
               </div>
             </div>
           </div>
-
-          <div class="perfil__seccion">
-            <h3 class="perfil__seccion-titulo">Cuenta</h3>
-            @if (!esCliente()) {
-              <div class="perfil__campo">
-                <label>Rol</label>
-                <div class="perfil__rol-badge">
-                  <span class="sigma-badge" [ngClass]="{
-                    'sigma-badge--amarillo': usuarioActual()?.rol === 'MECANICO_INDEPENDIENTE' || usuarioActual()?.rol === 'MECANICO',
-                    'sigma-badge--rojo': usuarioActual()?.rol === 'TALLER' || usuarioActual()?.rol === 'ADMINISTRADOR' || usuarioActual()?.rol === 'RECEPCIONISTA'
-                  }">
-                    {{ usuarioActual()?.rol }}
-                  </span>
-                </div>
-              </div>
-            }
-          </div>
         </form>
       </section>
     </div>
