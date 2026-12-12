@@ -97,6 +97,13 @@ export class AuthService {
     );
   }
 
+  impersonate(token: string) {
+    return this.http.post<LoginResponse>(`${environment.apiUrl}/auth/impersonate`, { token }).pipe(
+      tap((res) => localStorage.setItem(TOKEN_KEY, res.access_token)),
+      switchMap((res) => this.cargarPerfil(res.access_token)),
+    );
+  }
+
 
   register(datos: RegisterRequest) {
     // POST /auth/register devuelve { access_token, usuario } con el objeto usuario completo.

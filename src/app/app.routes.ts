@@ -33,6 +33,11 @@ export const routes: Routes = [
       import('./features/auth/reset-password/reset-password.component').then((m) => m.ResetPasswordComponent),
   },
   {
+    path: 'impersonate',
+    loadComponent: () =>
+      import('./features/auth/impersonate/impersonate.component').then((m) => m.ImpersonateComponent),
+  },
+  {
     path: '',
     loadComponent: () => import('./layout/shell/shell.component').then((m) => m.ShellComponent),
     canActivate: [authGuard],
