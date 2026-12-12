@@ -29,6 +29,13 @@
     transition: all var(--sigma-transition);
     min-width: var(--touch-target);
     min-height: var(--touch-target);
+
+    .topbar__avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
     display: flex;
     align-items: center;
     justify-content: center;
@@ -82,6 +89,8 @@
     background: linear-gradient(135deg, var(--sigma-mint), var(--sigma-mint-dark));
     color: var(--sigma-white);
     border: none;
+    padding: 0;
+    overflow: hidden;
     font-size: var(--text-sm);
     font-weight: 700;
     display: flex;
@@ -92,6 +101,13 @@
     box-shadow: 0 2px 6px rgba(110, 231, 183, 0.3);
     min-width: var(--touch-target);
     min-height: var(--touch-target);
+
+    .topbar__avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
 
     &:hover {
       transform: scale(1.05);
@@ -133,6 +149,13 @@
     padding: var(--space-xs);
     min-width: var(--touch-target);
     min-height: var(--touch-target);
+
+    .topbar__avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
   }
 
   .topbar__datos {
@@ -145,6 +168,13 @@
     font-size: var(--text-xs);
     min-width: var(--touch-target);
     min-height: var(--touch-target);
+
+    .topbar__avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
   }
 }
 

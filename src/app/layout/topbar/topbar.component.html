@@ -11,7 +11,11 @@
         }
       </div>
       <button class="topbar__avatar-btn" (click)="toggleMenu.emit()" aria-label="Menú de usuario" title="{{ nombreMostrado() }}">
-        {{ (nombreMostrado() || 'U').charAt(0).toUpperCase() }}
+        @if (usuario.fotoPerfilUrl) {
+          <img [src]="usuario.fotoPerfilUrl" [alt]="nombreMostrado() || 'Usuario'" class="topbar__avatar-img" />
+        } @else {
+          {{ (nombreMostrado() || 'U').charAt(0).toUpperCase() }}
+        }
       </button>
     </div>
   }
