@@ -28,9 +28,6 @@ export class AlertasListComponent {
   readonly cargando = signal(true);
   readonly filtroEstado = signal<EstadoAlerta | null>(null);
   readonly esCliente = computed(() => this.auth.rol() === 'CLIENTE');
-  // Solo el personal de taller puede cambiar el estado de una alerta (marcarla atendida, etc.).
-  readonly puedeGestionar = computed(() => !this.esCliente());
-  readonly guardandoId = signal<number | null>(null);
 
   constructor() {
     this.cargar();
@@ -39,18 +36,6 @@ export class AlertasListComponent {
   filtrarPor(estado: EstadoAlerta | null): void {
     this.filtroEstado.set(estado);
     this.cargar();
-  }
-
-  cambiarEstado(alerta: Alerta, nuevoEstado: EstadoAlerta): void {
-    if (alerta.estado === nuevoEstado) return;
-    this.guardandoId.set(alerta.id);
-    this.alertaService.actualizarEstado(alerta.id, nuevoEstado).subscribe({
-      next: () => {
-        this.guardandoId.set(null);
-        this.alertas.update((lista) => lista.map((a) => (a.id === alerta.id ? { ...a, estado: nuevoEstado } : a)));
-      },
-      error: () => this.guardandoId.set(null),
-    });
   }
 
   private cargar(): void {

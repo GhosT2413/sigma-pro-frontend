@@ -34,31 +34,14 @@
           <td data-label="Km objetivo">{{ a.kilometrajeObjetivo ? (a.kilometrajeObjetivo | number) + ' km' : '—' }}</td>
           <td data-label="Fecha objetivo">{{ a.fechaObjetivo ? (a.fechaObjetivo | date: 'dd-MM-yyyy') : '—' }}</td>
           <td data-label="Estado">
-            @if (puedeGestionar()) {
-              <select
-                class="alertas__select-estado"
-                [ngClass]="{
-                  'alertas__select-estado--verde': a.estado === 'ATENDIDA',
-                  'alertas__select-estado--rojo': a.estado === 'PENDIENTE',
-                  'alertas__select-estado--amarillo': a.estado === 'CANCELADA'
-                }"
-                [disabled]="guardandoId() === a.id"
-                [value]="a.estado"
-                (change)="cambiarEstado(a, $any($event.target).value)"
-              >
-                <option value="PENDIENTE">Pendiente</option>
-                <option value="ATENDIDA">Atendida</option>
-                <option value="CANCELADA">Cancelada</option>
-              </select>
-            } @else {
-              <span
-                class="sigma-badge"
-                [class.sigma-badge--verde]="a.estado === 'ATENDIDA'"
-                [class.sigma-badge--rojo]="a.estado === 'PENDIENTE'"
-              >
-                {{ a.estado }}
-              </span>
-            }
+            <span
+              class="sigma-badge"
+              [class.sigma-badge--verde]="a.estado === 'ATENDIDA'"
+              [class.sigma-badge--rojo]="a.estado === 'PENDIENTE'"
+              [class.sigma-badge--amarillo]="a.estado === 'CANCELADA'"
+            >
+              {{ a.estado }}
+            </span>
           </td>
         </tr>
       } @empty {
