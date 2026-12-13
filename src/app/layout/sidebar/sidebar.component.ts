@@ -27,8 +27,8 @@ const MENU: ItemMenu[] = [
   { ruta: '/dashboard', etiqueta: 'Dashboard', etiquetaCliente: 'Inicio', icono: '📊', roles: TODOS },
   // Cliente ve "Mis Vehículos"
   { ruta: '/vehiculos', etiqueta: 'Mis Vehículos', icono: '🚗', roles: SOLO_CLIENTE },
-  // Clientes: solo ADMINISTRADOR (ni MECANICO_INDEPENDIENTE ni TALLER lo ven)
-  { ruta: '/clientes', etiqueta: 'Clientes', icono: '👥', roles: SOLO_ADMIN },
+  // Clientes: ADMINISTRADOR y TALLER (el backend filtra solo los clientes del taller)
+  { ruta: '/clientes', etiqueta: 'Clientes', icono: '👥', roles: TALLER_ADMIN },
   { ruta: '/mantenciones', etiqueta: 'Fichas de mantención', icono: '🛠️', roles: TODOS },
   // Inventario de Repuestos y Tuning (Taller y Admin)
   { ruta: '/inventario', etiqueta: 'Inventario', icono: '📦', roles: TALLER_MECANICO_ADMIN },
@@ -69,7 +69,12 @@ export class SidebarComponent {
     if (!rol) return [];
     return MENU.filter((item) => item.roles.includes(rol)).map((item) => ({
       ...item,
-      etiqueta: (rol === 'CLIENTE' || rol === 'MECANICO') && item.etiquetaCliente ? item.etiquetaCliente : item.etiqueta,
+      etiqueta:
+        (rol === 'CLIENTE' || rol === 'MECANICO') && item.etiquetaCliente
+          ? item.etiquetaCliente
+          : rol === 'TALLER' && item.ruta === '/clientes'
+            ? 'Mis Clientes'
+            : item.etiqueta,
     }));
   });
 

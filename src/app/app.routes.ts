@@ -79,9 +79,9 @@ export const routes: Routes = [
           ),
       },
       {
-        // RF-02: Gestión de Clientes (solo Administrador)
+        // RF-02: Gestión de Clientes (Administrador y Taller; el backend filtra por taller)
         path: 'clientes',
-        data: { roles: SOLO_ADMIN, titulo: 'Clientes' },
+        data: { roles: TALLER_ADMIN, titulo: 'Clientes' },
         canActivate: [roleGuard],
         loadComponent: () =>
           import('./features/clientes/cliente-list/cliente-list.component').then(
@@ -90,7 +90,7 @@ export const routes: Routes = [
       },
       {
         path: 'clientes/nuevo',
-        data: { roles: SOLO_ADMIN, titulo: 'Nuevo cliente' },
+        data: { roles: TALLER_ADMIN, titulo: 'Nuevo cliente' },
         canActivate: [roleGuard],
         loadComponent: () =>
           import('./features/clientes/cliente-form/cliente-form.component').then(
@@ -99,7 +99,7 @@ export const routes: Routes = [
       },
       {
         path: 'clientes/:id/editar',
-        data: { roles: SOLO_ADMIN, titulo: 'Editar cliente' },
+        data: { roles: TALLER_ADMIN, titulo: 'Editar cliente' },
         canActivate: [roleGuard],
         loadComponent: () =>
           import('./features/clientes/cliente-form/cliente-form.component').then(
