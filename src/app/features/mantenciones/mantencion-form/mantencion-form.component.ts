@@ -364,20 +364,27 @@ guardar(): void {
 
   /** Crea alerta automática al cliente según el estado de la ficha */
   private crearAlertaCliente(vehiculoId: number, estado: string): void {
+    const info = this.vehiculoInfo();
+    const vehiculoTexto = info?.marca && info?.modelo ? `${info.marca} ${info.modelo}` : 'vehículo';
+    const mecanicoId = this.form.controls.mecanico_id.value;
+    const mecanico = this.mecanicosEquipo().find((m) => m.id === mecanicoId);
+    const nombreMecanico = mecanico?.nombreCompleto || this.nombreMecanico() || '';
+    const mecanicoTexto = nombreMecanico ? ` por ${nombreMecanico}` : '';
+
     let descripcion = '';
     let tipo: 'AMARILLO' | 'ROJO' | 'VERDE' = 'AMARILLO';
 
     switch (estado) {
       case 'LISTO':
-        descripcion = 'Tu Vehículo esta listo, ven a buscarlo';
+        descripcion = `Tu ${vehiculoTexto} está listo, ven a buscarlo`;
         tipo = 'VERDE';
         break;
       case 'CANCELADO':
-        descripcion = 'Tu Vehículo fue cancelado, no se pudo arreglar';
+        descripcion = `Tu ${vehiculoTexto} fue cancelado, no se pudo arreglar`;
         tipo = 'ROJO';
         break;
       case 'EN_MANTENIMIENTO':
-        descripcion = 'Tu vehículo está en mantenimiento';
+        descripcion = `Tu ${vehiculoTexto} está en mantenimiento${mecanicoTexto}`;
         tipo = 'AMARILLO';
         break;
       default:
