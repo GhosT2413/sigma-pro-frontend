@@ -82,7 +82,7 @@ export class MiEquipoComponent {
     }
     this.usuarioService.equipoTaller(tid).subscribe({
       next: (data) => {
-        this.equipo.set(data);
+        this.equipo.set(data.filter((u) => u.rol !== 'CLIENTE' && u.roleId !== 1));
         this.cargando.set(false);
       },
       error: () => {
