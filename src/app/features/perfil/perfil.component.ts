@@ -42,6 +42,16 @@ export class PerfilComponent {
 
   readonly esGoogleUser = computed(() => !!this.usuarioActual()?.googleId);
 
+  readonly cambiandoPassword = signal(false);
+  readonly passwordError = signal<string | null>(null);
+  readonly passwordExito = signal<string | null>(null);
+
+  readonly passwordForm = this.fb.nonNullable.group({
+    currentPassword: ['', [Validators.required]],
+    newPassword: ['', [Validators.required, Validators.minLength(6)]],
+    confirmPassword: ['', [Validators.required]],
+  });
+
   readonly form = this.fb.nonNullable.group({
     nombre_completo: [{ value: '', disabled: true }, [Validators.required, Validators.minLength(3)]],
     email: [{ value: '', disabled: true }, [Validators.required, Validators.email]],
@@ -299,5 +309,36 @@ export class PerfilComponent {
     this.cargarDatos();
     this.error.set(null);
     this.mensajeExito.set(null);
+  }
+
+  cambiarPassword(): void {
+    this.passwordError.set(null);
+    this.passwordExito.set(null);
+
+    if (this.passwordForm.invalid) {
+      this.passwordForm.markAllAsTouched();
+      this.passwordError.set('Completa todos los campos correctamente (mínimo 6 caracteres para la nueva contraseña).');
+      return;
+    }
+
+    const { currentPassword, newPassword, confirmPassword } = this.passwordForm.getRawValue();
+    if (newPassword !== confirmPassword) {
+      this.passwordError.set('La nueva contraseña y su confirmación no coinciden.');
+      return;
+    }
+
+    this.cambiandoPassword.set(true);
+    this.auth.changePassword({ currentPassword, newPassword, confirmPassword }).subscribe({
+      next: (res) => {
+        this.cambiandoPassword.set(false);
+        this.passwordExito.set(res?.mensaje || 'Contraseña actualizada correctamente.');
+        this.passwordForm.reset();
+      },
+      error: (err) => {
+        this.cambiandoPassword.set(false);
+        const msg = err?.error?.message;
+        this.passwordError.set(Array.isArray(msg) ? msg.join(', ') : msg || 'No se pudo cambiar la contraseña.');
+      },
+    });
   }
 }

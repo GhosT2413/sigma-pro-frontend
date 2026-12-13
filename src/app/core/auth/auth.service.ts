@@ -169,6 +169,13 @@ export class AuthService {
     return this.http.post<ResetPasswordResponse>(`${environment.apiUrl}/auth/reset-password`, datos);
   }
 
+  /**
+   * POST /auth/change-password: cambia la contraseña del usuario autenticado.
+   */
+  changePassword(datos: { currentPassword: string; newPassword: string; confirmPassword: string }) {
+    return this.http.post<{ mensaje: string }>(`${environment.apiUrl}/auth/change-password`, datos);
+  }
+
   logout(): void {
     localStorage.removeItem(TOKEN_KEY);
     localStorage.removeItem(USER_KEY);

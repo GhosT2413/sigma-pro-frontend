@@ -119,5 +119,56 @@
         </form>
       </section>
     </div>
+
+    @if (esCliente() && !esGoogleUser()) {
+      <section class="perfil__datos sigma-card" style="margin-top: 1.5rem;">
+        <form [formGroup]="passwordForm" (ngSubmit)="cambiarPassword()">
+          <div class="perfil__seccion">
+            <h3 class="perfil__seccion-titulo">Seguridad y contraseña</h3>
+
+            @if (passwordExito()) {
+              <div class="perfil__exito">✓ {{ passwordExito() }}</div>
+            }
+
+            @if (passwordError()) {
+              <div class="perfil__error">✕ {{ passwordError() }}</div>
+            }
+
+            <div class="perfil__campo">
+              <label for="currentPassword">🔒 Contraseña actual <span class="requerido">*</span></label>
+              <div class="perfil__input-wrapper edit-mode"
+                   [class.has-error]="passwordForm.controls.currentPassword.touched && passwordForm.controls.currentPassword.invalid">
+                <input id="currentPassword" type="password" formControlName="currentPassword" placeholder="Ingresa tu contraseña actual" />
+              </div>
+            </div>
+
+            <div class="perfil__campo">
+              <label for="newPassword">🔑 Nueva contraseña <span class="requerido">*</span></label>
+              <div class="perfil__input-wrapper edit-mode"
+                   [class.has-error]="passwordForm.controls.newPassword.touched && passwordForm.controls.newPassword.invalid">
+                <input id="newPassword" type="password" formControlName="newPassword" placeholder="Mínimo 6 caracteres" />
+              </div>
+              @if (passwordForm.controls.newPassword.touched && passwordForm.controls.newPassword.invalid) {
+                <small class="perfil__campo-error">La nueva contraseña debe tener al menos 6 caracteres.</small>
+              }
+            </div>
+
+            <div class="perfil__campo">
+              <label for="confirmPassword">🔑 Confirmar nueva contraseña <span class="requerido">*</span></label>
+              <div class="perfil__input-wrapper edit-mode"
+                   [class.has-error]="passwordForm.controls.confirmPassword.touched && passwordForm.controls.confirmPassword.invalid">
+                <input id="confirmPassword" type="password" formControlName="confirmPassword" placeholder="Repite la nueva contraseña" />
+              </div>
+            </div>
+
+            <div>
+              <button type="submit" class="sigma-btn sigma-btn--primary" [disabled]="cambiandoPassword()">
+                {{ cambiandoPassword() ? 'Actualizando…' : 'Cambiar contraseña' }}
+              </button>
+            </div>
+          </div>
+        </form>
+      </section>
+    }
   </div>
 }
