@@ -8,6 +8,8 @@
         <strong class="topbar__nombre">{{ nombreMostrado() }}</strong>
         @if (!esTaller() && usuario.rol !== 'CLIENTE') {
           <span class="topbar__rol">{{ roleLabels[usuario.rol] }}</span>
+        } @else if (usuario.rol === 'CLIENTE' && usuario.taller?.nombre) {
+          <span class="topbar__rol">{{ usuario.taller?.nombre }}</span>
         }
       </div>
       <button class="topbar__avatar-btn" (click)="toggleMenu.emit()" aria-label="Menú de usuario" title="{{ nombreMostrado() }}">
