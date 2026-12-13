@@ -12,9 +12,10 @@ interface ItemMenu {
   etiquetaCliente?: string;
 }
 
-const TODOS: Rol[] = ['CLIENTE', 'MECANICO_INDEPENDIENTE', 'TALLER', 'ADMINISTRADOR'];
+const TODOS: Rol[] = ['CLIENTE', 'MECANICO_INDEPENDIENTE', 'TALLER', 'MECANICO', 'ADMINISTRADOR'];
 const PERSONAL_TALLER: Rol[] = ['MECANICO_INDEPENDIENTE', 'TALLER', 'ADMINISTRADOR'];
 const TALLER_ADMIN: Rol[] = ['TALLER', 'ADMINISTRADOR'];
+const TALLER_MECANICO_ADMIN: Rol[] = ['TALLER', 'MECANICO', 'ADMINISTRADOR'];
 const SOLO_ADMIN: Rol[] = ['ADMINISTRADOR'];
 const SOLO_CLIENTE: Rol[] = ['CLIENTE'];
 const SOLO_MECANICO_INDEPENDIENTE: Rol[] = ['MECANICO_INDEPENDIENTE'];
@@ -30,7 +31,7 @@ const MENU: ItemMenu[] = [
   { ruta: '/clientes', etiqueta: 'Clientes', icono: '👥', roles: SOLO_ADMIN },
   { ruta: '/mantenciones', etiqueta: 'Fichas de mantención', icono: '🛠️', roles: TODOS },
   // Inventario de Repuestos y Tuning (Taller y Admin)
-  { ruta: '/inventario', etiqueta: 'Inventario', icono: '📦', roles: TALLER_ADMIN },
+  { ruta: '/inventario', etiqueta: 'Inventario', icono: '📦', roles: TALLER_MECANICO_ADMIN },
   { ruta: '/alertas', etiqueta: 'Alertas', icono: '🔔', roles: TODOS },
   { ruta: '/mi-equipo', etiqueta: 'Mi Equipo', icono: '🧑‍🔧', roles: TALLER_ADMIN },
   // Perfil: CLIENTE, MECANICO_INDEPENDIENTE, ADMINISTRADOR (NO TALLER)
@@ -68,7 +69,7 @@ export class SidebarComponent {
     if (!rol) return [];
     return MENU.filter((item) => item.roles.includes(rol)).map((item) => ({
       ...item,
-      etiqueta: rol === 'CLIENTE' && item.etiquetaCliente ? item.etiquetaCliente : item.etiqueta,
+      etiqueta: (rol === 'CLIENTE' || rol === 'MECANICO') && item.etiquetaCliente ? item.etiquetaCliente : item.etiqueta,
     }));
   });
 

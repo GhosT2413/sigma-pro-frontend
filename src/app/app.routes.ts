@@ -3,7 +3,7 @@ import { authGuard, roleGuard } from './core/auth/auth.guard';
 import { Rol } from './core/models/usuario.model';
 
 // Grupos de roles reutilizados en las rutas (según ERS 2.3 - Características de los Usuarios)
-const TODOS: Rol[] = ['CLIENTE', 'MECANICO_INDEPENDIENTE', 'TALLER', 'ADMINISTRADOR'];
+const TODOS: Rol[] = ['CLIENTE', 'MECANICO_INDEPENDIENTE', 'TALLER', 'MECANICO', 'ADMINISTRADOR'];
 const PERSONAL_TALLER: Rol[] = ['MECANICO_INDEPENDIENTE', 'TALLER', 'ADMINISTRADOR'];
 const TALLER_ADMIN: Rol[] = ['TALLER', 'ADMINISTRADOR'];
 const SOLO_ADMIN: Rol[] = ['ADMINISTRADOR'];
@@ -162,7 +162,7 @@ export const routes: Routes = [
       {
         // Gestión de Inventario (Repuestos, Alerones, Lips, Tuning) — Taller y Administrador
         path: 'inventario',
-        data: { roles: TALLER_ADMIN, titulo: 'Inventario de Taller' },
+        data: { roles: ['TALLER', 'MECANICO', 'ADMINISTRADOR'], titulo: 'Inventario de Taller' },
         canActivate: [roleGuard],
         loadComponent: () =>
           import('./features/inventario/inventario.component').then((m) => m.InventarioComponent),

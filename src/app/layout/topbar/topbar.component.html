@@ -6,7 +6,9 @@
     <div class="topbar__usuario">
       <div class="topbar__datos">
         <strong class="topbar__nombre">{{ nombreMostrado() }}</strong>
-        @if (!esTaller() && usuario.rol !== 'CLIENTE') {
+        @if (usuario.rol === 'MECANICO' && usuario.taller?.nombre) {
+          <span class="topbar__rol">{{ roleLabels[usuario.rol] }} · {{ usuario.taller?.nombre }}</span>
+        } @else if (!esTaller() && usuario.rol !== 'CLIENTE') {
           <span class="topbar__rol">{{ roleLabels[usuario.rol] }}</span>
         } @else if (usuario.rol === 'CLIENTE' && usuario.taller?.nombre) {
           <span class="topbar__rol">{{ usuario.taller?.nombre }}</span>
